@@ -5,7 +5,11 @@
 | 用途 | 载体 | 说明 |
 | :--- | :--- | :--- |
 | **完整细化文档** | [`东南亚跨国公路车骑行计划.md`](./东南亚跨国公路车骑行计划.md) | 母版：五国行程总表、主/备方案分叉、计划原则、版本与对齐备注等全量内容 |
-| **便携观看（网页）** | 源码 `src/`；构建产物 **`dist/`**（纳入版本库） | 总览、逐日行程、跨境与后勤；`npm run build` 后更新 `dist/`，便于 GitHub Pages 等在线托管 |
+| **便携观看（网页）** | 源码 `src/`；构建产物 **`dist/`**（纳入版本库） | 总览、逐日行程、跨境与后勤；`npm run build` 后更新 `dist/` 并 push，由 Actions 发布到 Pages |
+
+**在线地址（需先开启 Pages，见下）：** [https://ouyangmingke.github.io/southeast-asia-cycling-plan/](https://ouyangmingke.github.io/southeast-asia-cycling-plan/)
+
+勿用仓库里的 `blob/.../dist/index.html` 链接——那是看源码，浏览器不会跑页面。
 
 行程结构化数据在 `src/data/cyclingPlan.js`；网页与母版逐日表改一处需两边对齐（见下表）。
 
@@ -21,7 +25,13 @@ npm run build
 npm run preview
 ```
 
-改行程或页面后执行 `npm run build`，把生成的 `dist/` 一并提交，在线站点才会跟仓库一致。`vite.config.js` 已设 `base: './'`，适合从子路径或静态目录部署。
+改行程或页面后执行 `npm run build`，把生成的 `dist/` 一并提交并 push，Workflow 会把 `dist/` 发布到 GitHub Pages。`vite.config.js` 已设 `base: './'`，适合 `username.github.io/仓库名/` 子路径。
+
+### 首次开启 GitHub Pages
+
+1. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
+2. 把 `.github/workflows/pages.yml` 推到 `main`（或 Actions 里手动 Run workflow）。
+3. 等部署完成后打开上表中的 Pages 链接（不是 `github.com/.../blob/...`）。
 
 ## 网页与母版文档对齐说明
 
